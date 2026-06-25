@@ -1,0 +1,274 @@
+.card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e6ebf0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgb(35 55 80 / 7%);
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 30px 20px;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: #2a7f8e;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 1.3rem;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(290px, 100%);
+}
+
+.search svg {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  fill: none;
+  stroke: #7f8c99;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px 0 39px;
+  color: #24364b;
+  font: inherit;
+  background: #f7f9fa;
+  border: 1px solid #dce3e9;
+  border-radius: 9px;
+  outline: 0;
+}
+
+.search input:focus {
+  background: #fff;
+  border-color: #3b8291;
+  box-shadow: 0 0 0 3px rgb(59 130 145 / 10%);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 12px 15px;
+  color: #657586;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-align: left;
+  text-transform: uppercase;
+  background: #f5f7f9;
+  border-block: 1px solid #e8edf1;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 30px;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 30px;
+}
+
+td {
+  padding: 14px 15px;
+  color: #425466;
+  font-size: 0.78rem;
+  border-bottom: 1px solid #edf0f3;
+  transition: background 140ms;
+}
+
+tbody tr:hover td,
+tbody tr.selected td {
+  background: #f5fafb;
+}
+
+.number-badge {
+  color: #2a7f8e;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  color: #265e6a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #dceff1;
+  border-radius: 50%;
+}
+
+.employee-cell strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #24364b;
+  font-size: 0.8rem;
+}
+
+.employee-cell small {
+  color: #84909c;
+  font-size: 0.68rem;
+}
+
+.contact {
+  white-space: nowrap;
+}
+
+.gender-pill {
+  display: inline-block;
+  padding: 5px 9px;
+  color: #526677;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: #eef2f4;
+  border-radius: 20px;
+}
+
+.actions-column {
+  text-align: right;
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.icon-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+
+.icon-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.edit {
+  color: #2a7f8e;
+}
+
+.edit:hover {
+  background: #e1f0f2;
+}
+
+.delete {
+  color: #d06554;
+}
+
+.delete:hover {
+  background: #faebe8;
+}
+
+.table-footer {
+  padding: 13px 30px;
+  color: #7a8794;
+  font-size: 0.7rem;
+  text-align: right;
+  background: #fafbfc;
+}
+
+.empty-state {
+  padding: 55px 24px 60px;
+  color: #7a8794;
+  text-align: center;
+  border-top: 1px solid #edf0f3;
+}
+
+.empty-state div {
+  margin-bottom: 8px;
+  color: #93b4ba;
+  font-size: 2.5rem;
+}
+
+.empty-state h3 {
+  margin: 0;
+  color: #3b4f63;
+  font-size: 1rem;
+}
+
+.empty-state p {
+  margin: 7px 0 0;
+  font-size: 0.78rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .list-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 22px 18px 18px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 18px;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 18px;
+  }
+}

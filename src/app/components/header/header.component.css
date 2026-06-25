@@ -1,0 +1,100 @@
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 28px 30px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 0%, rgb(255 255 255 / 18%), transparent 32%),
+    linear-gradient(135deg, #1d3557 0%, #315c82 100%);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgb(29 53 87 / 18%);
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 58px;
+  height: 58px;
+  place-items: center;
+  background: rgb(255 255 255 / 13%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 16px;
+}
+
+.brand-mark svg {
+  width: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.title-group {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #a9d6e5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+p {
+  margin: 8px 0 0;
+  color: #dce8f1;
+  font-size: 0.94rem;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  min-width: 100px;
+  margin-left: auto;
+  padding: 12px 18px;
+  text-align: center;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 14px;
+}
+
+.counter strong {
+  font-size: 1.5rem;
+}
+
+.counter span {
+  color: #dce8f1;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .counter {
+    min-width: 70px;
+    padding-inline: 10px;
+  }
+
+  p {
+    display: none;
+  }
+}

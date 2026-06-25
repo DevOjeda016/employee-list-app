@@ -1,0 +1,122 @@
+<section class="card form-card">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">{{ employeeToEdit() ? 'Editar registro' : 'Nuevo registro' }}</span>
+      <h2>{{ employeeToEdit() ? 'Actualizar empleado' : 'Agregar empleado' }}</h2>
+    </div>
+    <span class="required-note"><b>*</b> Campos obligatorios</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+      <label>
+        <span>Núm. empleado <b>*</b></span>
+        <input
+          type="number"
+          min="1"
+          formControlName="employeeNumber"
+          placeholder="Ej. 1005"
+          [class.invalid]="hasError('employeeNumber')"
+        />
+        @if (hasError('employeeNumber')) {
+          <small>
+            {{ form.controls.employeeNumber.hasError('duplicate') ? 'Este número ya está registrado.' : 'Ingresa un número válido.' }}
+          </small>
+        }
+      </label>
+
+      <label class="field-wide">
+        <span>Nombre completo <b>*</b></span>
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Nombre y apellidos"
+          [class.invalid]="hasError('name')"
+        />
+        @if (hasError('name')) {
+          <small>Escribe al menos 3 caracteres.</small>
+        }
+      </label>
+
+      <label>
+        <span>Correo electrónico <b>*</b></span>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="nombre@empresa.com"
+          [class.invalid]="hasError('email')"
+        />
+        @if (hasError('email')) {
+          <small>Ingresa un correo válido.</small>
+        }
+      </label>
+
+      <label>
+        <span>Teléfono <b>*</b></span>
+        <input
+          type="tel"
+          formControlName="phone"
+          placeholder="477 000 0000"
+          [class.invalid]="hasError('phone')"
+        />
+        @if (hasError('phone')) {
+          <small>Ingresa un teléfono válido.</small>
+        }
+      </label>
+
+      <label>
+        <span>Fecha de nacimiento <b>*</b></span>
+        <input
+          type="date"
+          formControlName="birthDate"
+          [max]="today"
+          [class.invalid]="hasError('birthDate')"
+        />
+        @if (hasError('birthDate')) {
+          <small>Selecciona una fecha.</small>
+        }
+      </label>
+
+      <label>
+        <span>Puesto <b>*</b></span>
+        <input
+          type="text"
+          formControlName="position"
+          placeholder="Ej. Desarrollo"
+          [class.invalid]="hasError('position')"
+        />
+        @if (hasError('position')) {
+          <small>Ingresa el puesto del empleado.</small>
+        }
+      </label>
+
+      <fieldset>
+        <legend>Sexo</legend>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" value="Masculino" formControlName="gender" />
+            <span>Masculino</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" value="Femenino" formControlName="gender" />
+            <span>Femenino</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" value="Otro" formControlName="gender" />
+            <span>Otro</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="form-actions">
+      @if (employeeToEdit()) {
+        <button class="button secondary" type="button" (click)="cancel()">Cancelar</button>
+      }
+      <button class="button primary" type="submit">
+        <span aria-hidden="true">{{ employeeToEdit() ? '✓' : '+' }}</span>
+        {{ employeeToEdit() ? 'Guardar cambios' : 'Agregar empleado' }}
+      </button>
+    </div>
+  </form>
+</section>
